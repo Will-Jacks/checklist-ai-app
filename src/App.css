@@ -50,12 +50,12 @@ body {
 }
 
 .card-header {
-  padding: 1.5rem;
+  padding: 1rem 1.5rem; /* AJUSTE: Reduzido padding vertical em mobile */
   border-bottom: 1px solid var(--slate-200);
 }
 
 .card-header h1 {
-  font-size: 1.875rem;
+  font-size: 1.5rem; /* AJUSTE: Reduzido tamanho da fonte em mobile */
   font-weight: 700;
   margin: 0;
 }
@@ -63,7 +63,7 @@ body {
 .card-header p {
   color: var(--slate-500);
   margin-top: 0.25rem;
-  font-size: 0.95rem;
+  font-size: 0.9rem; /* AJUSTE: Reduzido tamanho da fonte em mobile */
 }
 
 .card-body {
@@ -74,22 +74,21 @@ body {
 
 /* --- SIDEBAR --- */
 .sidebar {
-  padding: 1.5rem;
+  padding: 1rem 1.5rem; /* AJUSTE: Reduzido padding vertical em mobile */
   border-bottom: 1px solid var(--slate-200);
   flex-shrink: 0;
 }
 
 .sidebar h2 {
-  font-size: 1.25rem;
+  font-size: 1.125rem; /* AJUSTE: Reduzido tamanho da fonte em mobile */
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
 .category-nav {
   display: flex;
-  flex-direction: row;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
+  flex-wrap: wrap; /* MUDANÇA: Permite que os botões quebrem para a próxima linha */
+  margin: 0 -0.25rem; /* AJUSTE: Compensa o margin dos botões */
 }
 
 .category-button {
@@ -97,15 +96,16 @@ body {
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  width: 100%;
+  /* width: 100%;  REMOVIDO: Não queremos que o botão ocupe 100% no modo de quebra de linha */
+  flex-grow: 1; /* MUDANÇA: Permite que os botões cresçam para preencher o espaço */
   font-size: 0.95rem;
   font-weight: 500;
   padding: 0.75rem;
-  margin: 0.25rem 0.5rem;
+  margin: 0.25rem; /* AJUSTE: Margin em todos os lados para espaçamento */
   border-radius: 0.5rem;
   transition: all 0.2s ease-in-out;
-  white-space: nowrap;
-  flex-shrink: 0;
+  /* white-space: nowrap; REMOVIDO: Impedia a quebra de linha do texto e o wrap do flex */
+  /* flex-shrink: 0; REMOVIDO: Impedia o botão de encolher se necessário */
   cursor: pointer;
   border: none;
   background-color: transparent;
@@ -348,8 +348,9 @@ body {
 .add-task-form {
   margin-top: 1.5rem;
   display: flex;
+  flex-direction: column; /* MUDANÇA: Coloca o input e o botão em coluna no mobile */
+  align-items: stretch; /* MUDANÇA: Faz os itens ocuparem toda a largura */
   gap: 0.5rem;
-  align-items: center;
   padding-top: 1rem;
   border-top: 1px solid var(--slate-200);
 }
@@ -410,7 +411,19 @@ body {
   font-size: 0.875rem;
 }
 
+/* ################################################################## */
+/* ############### REGRAS PARA DISPOSITIVOS MAIORES ############### */
+/* ################################################################## */
+
 @media (min-width: 768px) {
+  .card-header h1 {
+    font-size: 1.875rem; /* RESTAURA: Tamanho da fonte original para desktop */
+  }
+  
+  .card-header p {
+    font-size: 0.95rem; /* RESTAURA: Tamanho da fonte original para desktop */
+  }
+
   .card-body {
     flex-direction: row;
   }
@@ -419,16 +432,30 @@ body {
     width: 33.333333%;
     border-right: 1px solid var(--slate-200);
     border-bottom: none;
+    padding: 1.5rem; /* RESTAURA: Padding original */
+  }
+  
+  .sidebar h2 {
+    font-size: 1.25rem; /* RESTAURA: Tamanho da fonte original para desktop */
   }
 
   .category-nav {
     flex-direction: column;
     overflow-x: hidden;
     padding-bottom: 0;
+    margin: 0; /* RESTAURA: Remove margem de ajuste do mobile */
+    flex-wrap: nowrap; /* RESTAURA: Comportamento original */
   }
 
   .category-button {
     margin: 0.25rem 0;
+    white-space: nowrap; /* RESTAURA: Comportamento original */
+    flex-shrink: 0; /* RESTAURA: Comportamento original */
+  }
+  
+  .add-task-form {
+    flex-direction: row; /* RESTAURA: Layout horizontal do form */
+    align-items: center;
   }
 }
 
